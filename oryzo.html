@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORYZO — Made For Mugs. Built For Tables.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0906;
+  --brown:#1a0d06;
+  --brown2:#251408;
+  --orange:#c85918;
+  --orange2:#e8701a;
+  --cream:#f0e6d0;
+  --cream2:#c8b8a4;
+  --cream3:#8a7868;
+  --green:#243d28;
+  --green2:#2e5234;
+  --white:#fafaf8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--cream);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(240,230,208,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s cubic-bezier(.175,.885,.32,1.275),width .2s,height .2s,opacity .2s}
+.cursor-ring.expand{width:60px;height:60px;opacity:.5}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;mix-blend-mode:difference}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.12em;color:var(--white);text-decoration:none}
+.nav-links{display:flex;gap:40px}
+.nav-links a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,230,208,.7);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+
+/* Sections */
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+/* ── HERO ── */
+#hero{background:var(--bg);padding:0}
+.hero-bg{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(42,74,48,.18) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(42,74,48,.18) 1px,transparent 1px),
+  linear-gradient(rgba(42,74,48,.07) .5px,transparent .5px),
+  linear-gradient(90deg,rgba(42,74,48,.07) .5px,transparent .5px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+  background-color:var(--green)}
+.hero-bg-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,transparent 0%,rgba(11,9,6,.55) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:120px 48px 60px}
+.hero-super{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--cream2);margin-bottom:16px;text-align:center}
+.hero-wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(120px,22vw,280px);line-height:.9;letter-spacing:-.01em;color:var(--cream);text-align:left;margin-left:0}
+.hero-coaster{position:absolute;top:50%;right:10%;transform:translateY(-50%);width:clamp(180px,22vw,340px);height:clamp(180px,22vw,340px)}
+.hero-desc{position:absolute;right:48px;bottom:120px;width:260px;font-size:13px;line-height:1.7;color:var(--cream2);text-align:right}
+.hero-left-card{position:absolute;left:48px;bottom:80px;max-width:200px}
+.hero-left-card .label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.hero-left-card p{font-size:11px;line-height:1.6;color:var(--cream2)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--cream3);cursor:pointer}
+.hero-scroll-line{width:40px;height:1px;background:var(--cream3);animation:scrollpulse 2s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{transform:scaleX(1);opacity:.4}50%{transform:scaleX(.4);opacity:1}}
+.hero-badge{position:absolute;bottom:40px;right:48px;width:80px;height:80px;border:1px solid rgba(200,89,24,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--orange)}
+
+/* Cork coaster SVG */
+.coaster-svg{width:100%;height:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+
+/* ── POWERED BY AI ── */
+#powered{background:var(--brown)}
+.powered-inner{text-align:center;padding:80px 48px;z-index:2;position:relative}
+.powered-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-bottom:24px}
+.powered-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(64px,12vw,180px);line-height:.92;color:var(--cream);margin-bottom:8px}
+.powered-title em{font-style:normal;color:var(--orange2)}
+.powered-asterisk{font-size:12px;letter-spacing:.1em;color:var(--cream2)}
+.powered-model{display:inline-block;background:var(--orange);color:var(--white);font-size:10px;letter-spacing:.2em;padding:4px 12px;margin-left:8px}
+.powered-visual{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:clamp(200px,28vw,380px);opacity:.85}
+.powered-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 80%,rgba(200,89,24,.15) 0%,transparent 70%)}
+
+/* ── FEATURES ── */
+#features{background:var(--bg)}
+.features-grid{display:grid;grid-template-columns:280px 1fr;min-height:100vh;width:100%}
+.features-left{padding:120px 48px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(240,230,208,.08)}
+.features-tag{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-bottom:20px}
+.features-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;line-height:1;text-transform:uppercase;color:var(--cream);margin-bottom:16px}
+.features-body{font-size:11px;line-height:1.8;color:var(--cream2);margin-bottom:32px}
+.features-stat{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:36px;color:var(--cream);line-height:1}
+.features-stat span{display:block;font-family:'DM Mono',monospace;font-size:10px;font-weight:400;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-top:6px}
+.features-formula{margin-top:40px;padding-top:32px;border-top:1px solid rgba(240,230,208,.1);font-size:11px;color:var(--cream3)}
+.features-formula strong{color:var(--cream2)}
+.features-right{display:flex;align-items:center;justify-content:center;position:relative;background:var(--brown)}
+.circle-diagram{width:clamp(300px,40vw,560px);height:clamp(300px,40vw,560px)}
+
+/* ── PORTABLE ── */
+#portable{background:var(--brown2)}
+.portable-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:100vh;width:100%;align-items:center}
+.portable-left{padding:80px 48px}
+.portable-sup{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream3);margin-bottom:16px}
+.portable-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(60px,8vw,110px);line-height:.92;text-transform:uppercase;color:var(--cream);margin-bottom:24px}
+.portable-title em{font-style:italic;color:var(--orange2)}
+.portable-body{font-size:11px;line-height:1.8;color:var(--cream2)}
+.portable-right{display:flex;align-items:center;justify-content:center;padding:60px}
+.magazine-card{width:280px;background:var(--green2);border:1px solid rgba(240,230,208,.1);position:relative;overflow:hidden}
+.mag-header{background:#1a3020;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.mag-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.mag-issue{font-size:9px;letter-spacing:.2em;color:rgba(240,230,208,.5)}
+.mag-body{padding:20px}
+.mag-coaster{width:100%;height:160px;display:flex;align-items:center;justify-content:center;background:var(--green)}
+.mag-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,230,208,.5);margin-bottom:8px}
+.mag-text{font-size:11px;line-height:1.6;color:var(--cream2)}
+.mag-badge{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mag-badge-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;line-height:1;color:var(--white)}
+.mag-badge-text{font-size:7px;letter-spacing:.1em;color:rgba(255,255,255,.7);text-transform:uppercase}
+.mag-barcode{display:flex;gap:1px;margin-top:16px;padding:0 20px 16px}
+.mag-barcode span{display:inline-block;height:24px;background:rgba(240,230,208,.5);width:2px}
+.mag-barcode span:nth-child(even){height:18px;opacity:.5}
+.mag-barcode span:nth-child(3n){width:3px;opacity:.8}
+
+/* ── ENCRYPTION ── */
+#encryption{background:var(--bg)}
+.enc-inner{width:100%;min-height:100vh;display:grid;grid-template-rows:1fr 1fr}
+.enc-top{background:#f0ece4;display:flex;align-items:center;justify-content:center;position:relative;padding:60px 48px;overflow:hidden}
+.enc-top-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(40px,6vw,90px);text-transform:uppercase;color:#1a0d06;text-align:center;line-height:1}
+.enc-keyboard{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:600px;margin:32px auto 0;opacity:.4}
+.enc-key{background:#c8bfb0;height:32px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#1a0d06;font-family:'DM Mono',monospace}
+.enc-bottom{background:var(--green2);display:flex;align-items:center;justify-content:center;gap:48px;padding:60px 48px;position:relative}
+.enc-bottom-coaster{width:clamp(100px,14vw,180px);height:clamp(100px,14vw,180px)}
+.enc-btns{display:flex;flex-direction:column;gap:12px}
+.enc-btn{padding:12px 32px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none}
+.enc-btn-primary{background:var(--orange);color:var(--white)}
+.enc-btn-primary:hover{background:var(--orange2)}
+.enc-btn-secondary{background:transparent;border:1px solid rgba(240,230,208,.3);color:var(--cream2)}
+.enc-btn-secondary:hover{border-color:var(--cream2);color:var(--white)}
+.enc-label{position:absolute;top:24px;left:48px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,230,208,.4)}
+
+/* ── SOCIAL ── */
+#social{background:var(--bg)}
+.social-inner{padding:120px 48px;text-align:center;z-index:2;position:relative}
+.social-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,8vw,130px);line-height:.92;text-transform:uppercase;color:var(--cream);margin-bottom:16px}
+.social-title em{font-style:normal;color:var(--orange)}
+.social-sub{font-size:11px;letter-spacing:.15em;color:var(--cream3)}
+.social-coaster-glow{position:absolute;left:50%;bottom:-80px;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(200,89,24,.25) 0%,transparent 70%)}
+
+/* ── FOOTER ── */
+#footer{background:#000;min-height:auto;padding:0}
+.footer-cta{padding:100px 48px 60px;border-bottom:1px solid rgba(240,230,208,.08)}
+.footer-cta-text{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(32px,5vw,80px);line-height:1;text-transform:uppercase;color:var(--cream);max-width:800px;margin-bottom:40px}
+.footer-cta-sub{font-size:clamp(28px,4vw,64px);color:var(--orange);display:block}
+.cta-btn{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:var(--white);padding:16px 36px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s;cursor:pointer;border:none}
+.cta-btn:hover{background:var(--orange2)}
+.footer-bottom{padding:32px 48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;font-size:10px;color:var(--cream3);letter-spacing:.1em}
+.footer-email{display:flex;align-items:center;border-bottom:1px solid rgba(240,230,208,.2);padding-bottom:12px;margin-bottom:20px}
+.footer-email input{background:none;border:none;color:var(--cream);font-family:'DM Mono',monospace;font-size:11px;flex:1;outline:none;padding:8px 0;letter-spacing:.05em}
+.footer-email input::placeholder{color:var(--cream3)}
+.footer-email button{background:none;border:none;color:var(--orange);cursor:pointer;font-size:18px;padding:8px}
+.footer-link{color:var(--cream2);text-decoration:none;display:block;margin-bottom:6px}
+.footer-link:hover{color:var(--orange)}
+.footer-disclaimer{grid-column:1/-1;font-size:9px;line-height:1.7;color:var(--cream3);opacity:.5}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.22s}
+.reveal-delay-3{transition-delay:.36s}
+
+/* Circle animation */
+@keyframes rotatehandles{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.3;r:3}50%{opacity:1;r:5}}
+.circle-handles{animation:rotatehandles 8s linear infinite;transform-origin:280px 280px}
+.handle-dot{animation:pulse 2s ease-in-out infinite}
+.handle-dot:nth-child(2){animation-delay:.5s}
+.handle-dot:nth-child(3){animation-delay:1s}
+.handle-dot:nth-child(4){animation-delay:1.5s}
+
+@media(max-width:768px){
+  nav{padding:20px 24px}
+  .nav-links{gap:20px}
+  .hero-content{padding:100px 24px 60px}
+  .hero-coaster{width:180px;height:180px;right:5%}
+  .hero-desc,.hero-left-card{display:none}
+  .features-grid{grid-template-columns:1fr}
+  .features-left{border-right:none;padding:60px 24px}
+  .portable-inner{grid-template-columns:1fr}
+  .portable-right{display:none}
+  .enc-top-title{font-size:40px}
+  .footer-cta{padding:60px 24px 40px}
+  .footer-bottom{grid-template-columns:1fr;gap:20px;padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">ORYZO</a>
+  <div class="nav-links">
+    <a href="#powered" data-section="powered">Intro</a>
+    <a href="#features" data-section="features">Features</a>
+    <a href="#portable" data-section="portable">Product</a>
+    <a href="#footer" data-section="footer">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-super reveal">Made for mugs. Built for tables.</p>
+    <h1 class="hero-wordmark reveal reveal-delay-1">ORYZO</h1>
+
+    <!-- Cork coaster SVG -->
+    <div class="hero-coaster reveal reveal-delay-2">
+      <svg class="coaster-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="corkGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#d4824a"/>
+            <stop offset="40%" stop-color="#b85e28"/>
+            <stop offset="100%" stop-color="#7a3a12"/>
+          </radialGradient>
+          <filter id="corkTexture" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <radialGradient id="shadowGrad" cx="50%" cy="100%" r="50%">
+            <stop offset="0%" stop-color="rgba(0,0,0,0.5)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <clipPath id="coasterClip"><circle cx="170" cy="165" r="148"/></clipPath>
+        </defs>
+        <!-- Shadow -->
+        <ellipse cx="170" cy="310" rx="120" ry="16" fill="url(#shadowGrad)" opacity="0.7"/>
+        <!-- Cork base -->
+        <circle cx="170" cy="165" r="148" fill="url(#corkGrad)" filter="url(#corkTexture)"/>
+        <!-- Inner ring -->
+        <circle cx="170" cy="165" r="148" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="6"/>
+        <circle cx="170" cy="165" r="138" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <circle cx="170" cy="165" r="120" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+        <!-- Cork grain lines -->
+        <g clip-path="url(#coasterClip)" opacity="0.2">
+          <path d="M70 165 Q120 100 170 165 Q220 230 270 165" fill="none" stroke="#3a1a05" stroke-width="1.5"/>
+          <path d="M40 195 Q100 120 170 195 Q240 270 300 195" fill="none" stroke="#3a1a05" stroke-width="1.5"/>
+          <path d="M60 135 Q110 70 175 140 Q225 195 285 140" fill="none" stroke="#3a1a05" stroke-width="1.5"/>
+          <path d="M80 210 Q130 155 185 215 Q230 260 290 215" fill="none" stroke="#5a2a0a" stroke-width="1"/>
+          <path d="M55 165 Q130 80 200 165 Q240 220 300 175" fill="none" stroke="#5a2a0a" stroke-width=".8"/>
+        </g>
+        <!-- Top rim highlight -->
+        <ellipse cx="155" cy="95" rx="70" ry="25" fill="rgba(255,255,255,0.1)" transform="rotate(-20,155,95)"/>
+        <!-- Center logo -->
+        <circle cx="170" cy="165" r="36" fill="rgba(0,0,0,0.25)"/>
+        <text x="170" y="172" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="rgba(240,220,190,0.85)">ORYZO</text>
+      </svg>
+    </div>
+
+    <div class="hero-desc reveal reveal-delay-3">
+      <p>Designed to lift, insulate, and grip in all the right ways. Oryzo makes the simplest moment feel considered.</p>
+    </div>
+    <div class="hero-left-card reveal reveal-delay-2">
+      <p class="label">Designed by Lusion</p>
+      <p>The award-winning design studio.</p>
+      <br>
+      <p style="opacity:.5;font-size:10px;line-height:1.6">The world's most unnecessarily sophisticated cork coaster.</p>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll to continue</span>
+  </div>
+  <div class="hero-badge">ORYZO&#8209;1</div>
+</section>
+
+<!-- POWERED BY AI -->
+<section id="powered">
+  <div class="powered-bg"></div>
+  <div class="powered-inner">
+    <p class="powered-tag reveal">The intelligence behind the coaster</p>
+    <div class="reveal reveal-delay-1">
+      <h2 class="powered-title">Powered<br>by <em>AI</em><sup style="font-size:.3em;vertical-align:super;color:var(--cream2)">*</sup></h2>
+    </div>
+    <p class="powered-asterisk reveal reveal-delay-2">
+      * ORYZO-1 Model &nbsp;
+      <span class="powered-model">ORYZO-1</span>
+    </p>
+    <div style="margin-top:60px;display:flex;gap:60px;justify-content:center;flex-wrap:wrap" class="reveal reveal-delay-3">
+      <div style="text-align:left;max-width:220px">
+        <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">/Affiliates in the we:sai</div>
+        <p style="font-size:11px;line-height:1.8;color:var(--cream2)">Our proprietary AI determines optimal placement angles within a 0.003° tolerance.</p>
+      </div>
+      <div style="text-align:left;max-width:220px">
+        <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">* Adobe Illustrator</div>
+        <p style="font-size:11px;line-height:1.8;color:var(--cream2)">Precision-crafted to millimetre perfection by a team of ex-aerospace engineers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-grid">
+    <div class="features-left">
+      <div>
+        <p class="features-tag reveal">Geometric specification</p>
+        <h2 class="features-title reveal reveal-delay-1">Perfectly<br>Round,<br>Seriously</h2>
+        <p class="features-body reveal reveal-delay-2">Our engineers recalibrated its circumference with disturbing levels of attention to detail — just because we could.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="features-stat">
+          37.9%
+          <span>More Circular</span>
+        </div>
+        <div class="features-formula">
+          <p style="margin-bottom:6px"><strong>Circularity</strong> (Scale = 1.0)</p>
+          <p style="font-size:10px;margin-bottom:12px;opacity:.6">RAPC Roundness Optimisation & Perimeter Engineering</p>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-style:italic;color:var(--cream)">C</span>
+            <span style="color:var(--cream2)">=</span>
+            <div style="text-align:center">
+              <div style="border-bottom:1px solid var(--cream2);padding-bottom:4px;font-size:16px;font-family:'Playfair Display',serif;font-style:italic">4πA</div>
+              <div style="padding-top:4px;font-size:16px;font-family:'Playfair Display',serif;font-style:italic">P²</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features-right">
+      <svg class="circle-diagram" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="circleGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,89,24,0.12)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <!-- Background glow -->
+        <circle cx="280" cy="280" r="200" fill="url(#circleGlow)"/>
+        <!-- Outer dashed circle -->
+        <circle cx="280" cy="280" r="200" fill="none" stroke="rgba(200,89,24,0.2)" stroke-width="1" stroke-dasharray="4 6"/>
+        <!-- Main circle -->
+        <circle cx="280" cy="280" r="160" fill="none" stroke="rgba(240,230,208,0.25)" stroke-width="1.5"/>
+        <!-- Cork fill representation -->
+        <circle cx="280" cy="280" r="155" fill="rgba(200,89,24,0.06)"/>
+        <!-- Rotating handles -->
+        <g class="circle-handles">
+          <!-- N handle -->
+          <line x1="280" y1="280" x2="280" y2="120" stroke="rgba(200,89,24,0.5)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="280" cy="120" r="5" fill="var(--orange)" class="handle-dot"/>
+          <circle cx="280" cy="120" r="12" fill="none" stroke="rgba(200,89,24,0.3)" stroke-width="1"/>
+          <!-- E handle -->
+          <line x1="280" y1="280" x2="440" y2="280" stroke="rgba(200,89,24,0.5)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="440" cy="280" r="5" fill="var(--orange)" class="handle-dot"/>
+          <circle cx="440" cy="280" r="12" fill="none" stroke="rgba(200,89,24,0.3)" stroke-width="1"/>
+          <!-- S handle -->
+          <line x1="280" y1="280" x2="280" y2="440" stroke="rgba(200,89,24,0.5)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="280" cy="440" r="5" fill="var(--orange)" class="handle-dot"/>
+          <!-- W handle -->
+          <line x1="280" y1="280" x2="120" y2="280" stroke="rgba(200,89,24,0.5)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="120" cy="280" r="5" fill="var(--orange)" class="handle-dot"/>
+        </g>
+        <!-- Center dot -->
+        <circle cx="280" cy="280" r="4" fill="var(--orange)"/>
+        <circle cx="280" cy="280" r="10" fill="none" stroke="rgba(200,89,24,0.4)" stroke-width="1"/>
+        <!-- Labels -->
+        <text x="295" y="276" font-family="DM Mono,monospace" font-size="11" fill="rgba(240,230,208,0.4)" letter-spacing="1">r = 160px</text>
+        <line x1="280" y1="280" x2="380" y2="240" stroke="rgba(240,230,208,0.15)" stroke-width=".5"/>
+        <!-- Corner dimension lines -->
+        <line x1="90" y1="90" x2="470" y2="90" stroke="rgba(240,230,208,0.08)" stroke-width=".5"/>
+        <line x1="90" y1="90" x2="90" y2="470" stroke="rgba(240,230,208,0.08)" stroke-width=".5"/>
+        <text x="96" y="88" font-family="DM Mono,monospace" font-size="9" fill="rgba(240,230,208,0.2)">320×320</text>
+        <!-- Small nodes -->
+        <circle cx="200" cy="160" r="3" fill="rgba(200,89,24,0.5)"/>
+        <circle cx="360" cy="160" r="3" fill="rgba(200,89,24,0.5)"/>
+        <circle cx="200" cy="400" r="3" fill="rgba(200,89,24,0.5)"/>
+        <circle cx="360" cy="400" r="3" fill="rgba(200,89,24,0.5)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PORTABLE -->
+<section id="portable">
+  <div class="portable-inner">
+    <div class="portable-left">
+      <p class="portable-sup reveal">Product feature #2</p>
+      <h2 class="portable-title reveal reveal-delay-1">So<br>Portable,<br><em>it's<br>wearable</em></h2>
+      <p class="portable-body reveal reveal-delay-2" style="max-width:320px">Oryzo weighs less than your car keys. Throw it in your bag, wear it round your neck, or frame it. We genuinely don't judge.</p>
+    </div>
+    <div class="portable-right reveal reveal-delay-1">
+      <!-- Magazine card -->
+      <div class="magazine-card">
+        <div class="mag-header">
+          <div>
+            <div class="mag-tag">ORYZO taking everyone's coasters</div>
+            <div class="mag-title">RISE</div>
+          </div>
+          <div class="mag-badge">
+            <span class="mag-badge-num">25</span>
+            <span class="mag-badge-text">Under</span>
+          </div>
+        </div>
+        <div class="mag-body">
+          <div class="mag-coaster">
+            <svg width="90" height="90" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="cg2" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#d4824a"/>
+                  <stop offset="100%" stop-color="#7a3a12"/>
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="90" r="80" fill="url(#cg2)"/>
+              <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="4"/>
+              <circle cx="90" cy="90" r="24" fill="rgba(0,0,0,0.2)"/>
+              <text x="90" y="95" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="rgba(240,220,190,0.8)">ORYZO</text>
+            </svg>
+          </div>
+          <p class="mag-text" style="margin-top:12px">We Are So <strong style="color:var(--cream)">Cooked!</strong></p>
+          <p class="mag-text" style="font-size:9px;opacity:.5;margin-top:4px">ORYZO is taking everyone's coasters and replacing them with AI</p>
+          <div class="mag-barcode">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p style="font-size:8px;letter-spacing:.15em;text-align:right;opacity:.4;padding:0 20px 12px">ORYZO-1</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCRYPTION -->
+<section id="encryption">
+  <div class="enc-inner">
+    <div class="enc-top">
+      <div>
+        <h2 class="enc-top-title reveal">Smart Flip<br>Encryption</h2>
+        <div class="enc-keyboard reveal reveal-delay-1">
+          <!-- Keyboard row 1 -->
+          <div class="enc-key">Q</div><div class="enc-key">W</div><div class="enc-key">E</div><div class="enc-key">R</div><div class="enc-key">T</div><div class="enc-key">Y</div><div class="enc-key">U</div><div class="enc-key">I</div><div class="enc-key">O</div><div class="enc-key">P</div><div class="enc-key" style="grid-column:span 2;opacity:.2">⌫</div><div class="enc-key" style="opacity:.2">⌘</div><div class="enc-key" style="opacity:.2">⌥</div>
+          <!-- Row 2 -->
+          <div class="enc-key" style="grid-column:span 2">A</div><div class="enc-key">S</div><div class="enc-key">D</div><div class="enc-key">F</div><div class="enc-key">G</div><div class="enc-key">H</div><div class="enc-key">J</div><div class="enc-key">K</div><div class="enc-key">L</div><div class="enc-key">;</div><div class="enc-key" style="grid-column:span 3;background:#b0a898">↵</div>
+        </div>
+      </div>
+    </div>
+    <div class="enc-bottom">
+      <span class="enc-label">Oryzo / Decode system</span>
+      <div class="enc-bottom-coaster reveal">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cg3" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#c0703a"/>
+              <stop offset="100%" stop-color="#6a3010"/>
+            </radialGradient>
+          </defs>
+          <circle cx="90" cy="90" r="82" fill="url(#cg3)" opacity="0.85"/>
+          <circle cx="90" cy="90" r="82" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+          <circle cx="90" cy="90" r="28" fill="rgba(0,0,0,0.25)"/>
+          <text x="90" y="95" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="rgba(240,220,190,0.7)">ORYZO</text>
+        </svg>
+      </div>
+      <div class="enc-btns reveal reveal-delay-1">
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,230,208,.4);margin-bottom:12px">Oryzo encoding</div>
+        <button class="enc-btn enc-btn-primary" onclick="this.textContent=this.textContent==='Decode Message'?'● ● ● ● ●':'Decode Message'">Decode Message</button>
+        <button class="enc-btn enc-btn-secondary">Flip to encrypt</button>
+        <button class="enc-btn enc-btn-secondary">Verify signature</button>
+        <button class="enc-btn enc-btn-secondary">Delete</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="social">
+  <div class="social-inner">
+    <p class="reveal" style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream3);margin-bottom:24px">Global reception</p>
+    <h2 class="social-title reveal reveal-delay-1">
+      People All<br>Around The<br>World Love<br><em>Oryzo</em>
+    </h2>
+    <p class="social-sub reveal reveal-delay-2">Do not hold us accountable for this statement</p>
+    <div class="social-coaster-glow"></div>
+    <!-- Testimonials -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:900px;margin:60px auto 0" class="reveal reveal-delay-2">
+      <div style="background:var(--brown);padding:24px;border:1px solid rgba(240,230,208,.08);text-align:left">
+        <p style="font-size:12px;line-height:1.8;color:var(--cream2);margin-bottom:16px">"I placed my mug on it and nothing happened. As expected. Remarkable."</p>
+        <p style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)">— Anonymous mug owner</p>
+      </div>
+      <div style="background:var(--brown);padding:24px;border:1px solid rgba(240,230,208,.08);text-align:left">
+        <p style="font-size:12px;line-height:1.8;color:var(--cream2);margin-bottom:16px">"I've never felt more sophisticated drinking my instant coffee."</p>
+        <p style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)">— B. Williamson, London</p>
+      </div>
+      <div style="background:var(--brown);padding:24px;border:1px solid rgba(240,230,208,.08);text-align:left">
+        <p style="font-size:12px;line-height:1.8;color:var(--cream2);margin-bottom:16px">"The roundness is genuinely disturbing. I measured it three times."</p>
+        <p style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)">— K. Tanaka, Tokyo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section id="footer">
+  <div style="width:100%">
+    <div class="footer-cta">
+      <h2 class="footer-cta-text reveal">
+        We caught your attention with a non-existent product.
+        <span class="footer-cta-sub">If we can sell a coaster, imagine what we can do for your brand.</span>
+      </h2>
+      <a href="#" class="cta-btn reveal reveal-delay-1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8H13M8 3L13 8L8 13" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Lusion.co
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p style="font-size:11px;font-weight:500;color:var(--cream2);margin-bottom:12px;letter-spacing:.1em">ORYZO.AI</p>
+        <div style="margin-bottom:16px;font-size:9px;text-transform:uppercase;color:var(--cream3)">Share Oryzo · If You Like It</div>
+        <a href="#" class="footer-link" style="font-size:10px">Terms & Conditions</a>
+        <a href="#" class="footer-link" style="font-size:10px">Privacy Policy</a>
+      </div>
+      <div>
+        <p style="font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--cream3);margin-bottom:12px">Subscribe to Lusion's newsletter:</p>
+        <div class="footer-email">
+          <input type="email" placeholder="Your email" id="emailInput"/>
+          <button onclick="document.getElementById('emailInput').value=''">→</button>
+        </div>
+        <p style="font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--cream3);margin-bottom:8px">New Business</p>
+        <a href="#" class="footer-link">business@lusion.co</a>
+        <p style="font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--cream3);margin-top:12px;margin-bottom:8px">General Enquiries</p>
+        <a href="#" class="footer-link">hello@lusion.co</a>
+      </div>
+      <div>
+        <a href="#" class="footer-link" style="font-size:10px;margin-bottom:8px">X</a>
+        <a href="#" class="footer-link" style="font-size:10px;margin-bottom:8px">Instagram</a>
+        <a href="#" class="footer-link" style="font-size:10px">LinkedIn</a>
+      </div>
+      <p class="footer-disclaimer">This entire site is a fictional archive product in service of Lusion's greatest work. Oryzo doesn't exist. No products are for sale. All is fake, satirical, and is an advertisement for Lusion only.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animRing() {
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.enc-btn,.hero-scroll,.cta-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => io.observe(el));
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => sio.observe(s));
+
+// Nav bg on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 60 ? 'rgba(11,9,6,0.9)' : 'transparent';
+  nav.style.backdropFilter = window.scrollY > 60 ? 'blur(20px)' : 'none';
+  nav.style.transition = 'background .3s, backdrop-filter .3s';
+  nav.style.mixBlendMode = window.scrollY > 60 ? 'normal' : 'difference';
+});
+
+// Scroll hint
+document.querySelector('.hero-scroll').addEventListener('click', () => {
+  document.getElementById('powered').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
